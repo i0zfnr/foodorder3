@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - FoodExpress</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="checkout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🍔</span>
+        <span>FoodExpress</span>
+      </div>
+      <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Checkout Content -->
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <h1>Checkout</h1>
+      <p>Complete your order with delivery information</p>
+    </div>
+
+    <div class="checkout-content">
+      <!-- Checkout Form -->
+      <div class="checkout-form-section">
+        <form id="checkout-form" class="checkout-form">
+          <!-- Customer Information -->
+          <div class="form-section">
+            <h2><i class="fas fa-user"></i> Customer Information</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+          </div>
+
+          <!-- Delivery Information -->
+          <div class="form-section">
+            <h2><i class="fas fa-truck"></i> Delivery Information</h2>
+            <div class="form-group">
+              <label for="address">Delivery Address *</label>
+              <textarea id="address" name="address" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required>
+              </div>
+              <div class="form-group">
+                <label for="postcode">Postcode *</label>
+                <input type="text" id="postcode" name="postcode" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="instructions">Delivery Instructions (Optional)</label>
+              <textarea id="instructions" name="instructions" rows="2" placeholder="e.g., Leave at front door, call upon arrival"></textarea>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-section">
+            <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+            <div class="payment-methods">
+              <div class="payment-method">
+                <input type="radio" id="cash" name="payment" value="cash" checked>
+                <label for="cash">
+                  <i class="fas fa-money-bill-wave payment-icon"></i>
+                  <span>Cash on Delivery</span>
+                </label>
+              </div>
+              <div class="payment-method">
+                <input type="radio" id="card" name="payment" value="card">
+                <label for="card">
+                  <i class="fas fa-credit-card payment-icon"></i>
+                  <span>Credit/Debit Card</span>
+                </label>
+              </div>
+              <div class="payment-method">
+                <input type="radio" id="online" name="payment" value="online">
+                <label for="online">
+                  <i class="fas fa-mobile-alt payment-icon"></i>
+                  <span>Online Payment</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Card Details (Hidden by default) -->
+            <div id="card-details" class="card-details" style="display: none;">
+              <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="expiry">Expiry Date</label>
+                  <input type="text" id="expiry" name="expiry" placeholder="MM/YY">
+                </div>
+                <div class="form-group">
+                  <label for="cvv">CVV</label>
+                  <input type="text" id="cvv" name="cvv" placeholder="123">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="card-name">Name on Card</label>
+                <input type="text" id="card-name" name="card-name">
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Button -->
+          <div class="form-actions">
+            <button type="submit" class="place-order-btn">
+              <i class="fas fa-lock"></i> Place Order
+            </button>
+            <a href="cart.html" class="back-to-cart">
+              <i class="fas fa-arrow-left"></i> Back to Cart
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary-section">
+        <div class="order-summary-card">
+          <h2>Order Summary</h2>
+          <div id="checkout-items" class="checkout-items">
+            <!-- Order items will be dynamically inserted here -->
+          </div>
+          <div class="order-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">RM 0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee</span>
+              <span id="delivery-fee">RM 5.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax (6%)</span>
+              <span id="tax">RM 0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="total">RM 0.00</span>
+            </div>
+          </div>
+          <div class="delivery-info">
+            <i class="fas fa-shipping-fast"></i>
+            <span>Estimated delivery: 30-45 minutes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>FoodOrder</h2>
+        <p>Delicious food delivered to your doorstep. Order from the best restaurants in town and enjoy quick delivery right to your home or office.</p>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>123 Food Street, City, State 12345</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+1 234 567 890</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>info@foodorder.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <div class="links-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html"><span class="link-icon">🏠</span> Home</a></li>
+            <li><a href="menu.html"><span class="link-icon">📋</span> Menu</a></li>
+            <li><a href="offers.html"><span class="link-icon">🎁</span> Offers</a></li>
+            <li><a href="about.html"><span class="link-icon">👥</span> About Us</a></li>
+            <li><a href="contact.html"><span class="link-icon">📞</span> Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="links-column">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#burgers"><span class="link-icon">🍔</span> Burgers</a></li>
+            <li><a href="#pizza"><span class="link-icon">🍕</span> Pizza</a></li>
+            <li><a href="#asian"><span class="link-icon">🍜</span> Asian Food</a></li>
+            <li><a href="#desserts"><span class="link-icon">🍦</span> Desserts</a></li>
+            <li><a href="#beverages"><span class="link-icon">☕</span> Beverages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2023 FoodOrder. All rights reserved. | Designed with ❤️ for food lovers</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodPanda Clone - Food Delivery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🍔</span>
+        <span>FoodExpress</span>
+      </div>
+      <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h2>Delicious Food Delivered Fast</h2>
+      <p>Order your favorite meals from the best restaurants</p>
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <section class="search-container">
+    <div class="search-bar">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" placeholder="Search for restaurants or dishes...">
+    </div>
+  </section>
+
+  <!-- Food Categories -->
+  <section class="categories">
+    <h3>Popular Categories</h3>
+    <div class="category-list">
+      <div class="category-item">
+        <div class="category-icon">🍔</div>
+        <span>Burgers</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon">🍕</div>
+        <span>Pizza</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon">🍜</div>
+        <span>Asian</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon">☕</div>
+        <span>Cafe</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon">🍦</div>
+        <span>Desserts</span>
+      </div>
+      <div class="category-item">
+        <div class="category-icon">🥗</div>
+        <span>Healthy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products-container">
+    <h3>Featured Items</h3>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="Cheese Burger" class="product-image">
+        <div class="product-info">
+          <h4>Cheese Burger</h4>
+          <p class="product-description">Juicy beef patty with melted cheese, fresh lettuce, and special sauce</p>
+          <div class="product-price">RM 8.00</div>
+          <button class="add-to-cart" data-name="Cheese Burger" data-price="8">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="Chicken Pizza" class="product-image">
+        <div class="product-info">
+          <h4>Chicken Pizza</h4>
+          <p class="product-description">Thin crust pizza with grilled chicken, mushrooms, and mozzarella</p>
+          <div class="product-price">RM 15.00</div>
+          <button class="add-to-cart" data-name="Chicken Pizza" data-price="15">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="French Fries" class="product-image">
+        <div class="product-info">
+          <h4>French Fries</h4>
+          <p class="product-description">Crispy golden fries served with ketchup and mayonnaise</p>
+          <div class="product-price">RM 5.00</div>
+          <button class="add-to-cart" data-name="French Fries" data-price="5">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="Caesar Salad" class="product-image">
+        <div class="product-info">
+          <h4>Caesar Salad</h4>
+          <p class="product-description">Fresh romaine lettuce with croutons, parmesan, and caesar dressing</p>
+          <div class="product-price">RM 12.00</div>
+          <button class="add-to-cart" data-name="Caesar Salad" data-price="12">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="Spaghetti Carbonara" class="product-image">
+        <div class="product-info">
+          <h4>Spaghetti Carbonara</h4>
+          <p class="product-description">Classic Italian pasta with creamy sauce, bacon, and parmesan</p>
+          <div class="product-price">RM 18.00</div>
+          <button class="add-to-cart" data-name="Spaghetti Carbonara" data-price="18">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+             alt="Chocolate Milkshake" class="product-image">
+        <div class="product-info">
+          <h4>Chocolate Milkshake</h4>
+          <p class="product-description">Rich and creamy chocolate milkshake topped with whipped cream</p>
+          <div class="product-price">RM 9.00</div>
+          <button class="add-to-cart" data-name="Chocolate Milkshake" data-price="9">
+            <i class="fas fa-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Brand Section -->
+    <div class="footer-brand">
+      <h2>FoodOrder</h2>
+      <p>Delicious food delivered to your doorstep. Order from the best restaurants in town and enjoy quick delivery right to your home or office.</p>
+      
+      <!-- Contact Info Box -->
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <span>123 Food Street, City, State 12345</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <span>+1 234 567 890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📧</span>
+          <span>info@foodorder.com</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="quick-links">
+      <div class="links-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html"><span class="link-icon">🏠</span> Home</a></li>
+          <li><a href="menu.html"><span class="link-icon">📋</span> Menu</a></li>
+          <li><a href="offers.html"><span class="link-icon">🎁</span> Offers</a></li>
+          <li><a href="about.html"><span class="link-icon">👥</span> About Us</a></li>
+          <li><a href="contact.html"><span class="link-icon">📞</span> Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="links-column">
+        <h3>Categories</h3>
+        <ul class="footer-links">
+          <li><a href="#burgers"><span class="link-icon">🍔</span> Burgers</a></li>
+          <li><a href="#pizza"><span class="link-icon">🍕</span> Pizza</a></li>
+          <li><a href="#asian"><span class="link-icon">🍜</span> Asian Food</a></li>
+          <li><a href="#desserts"><span class="link-icon">🍦</span> Desserts</a></li>
+          <li><a href="#beverages"><span class="link-icon">☕</span> Beverages</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <div class="footer-container">
+    <div class="newsletter">
+      <h3>Subscribe to Our Newsletter</h3>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Social Media Links -->
+  <div class="footer-container">
+    <div class="social-links">
+      <a href="#" class="social-link" title="Facebook">📘</a>
+      <a href="#" class="social-link" title="Instagram">📷</a>
+      <a href="#" class="social-link" title="Twitter">🐦</a>
+      <a href="#" class="social-link" title="YouTube">📺</a>
+    </div>
+  </div>
+
+  <!-- Copyright Section -->
+  <div class="footer-bottom">
+    <p>&copy; 2023 FoodOrder. All rights reserved. | Designed with ❤️ for food lovers</p>
+  </div>
+</footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

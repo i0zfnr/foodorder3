@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - FoodOrder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header (same as index.html) -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🍔</span>
+        <span>FoodExpress</span>
+      </div>
+      <a href="cart.html" class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        Cart (<span id="cart-count">0</span>)
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Cart Content -->
+  <div class="cart-container">
+    <div class="cart-header">
+      <h1>Your Shopping Cart</h1>
+      <p>Review your items before checkout</p>
+    </div>
+
+    <div id="cart-content">
+      <!-- Cart items will be dynamically inserted here -->
+    </div>
+  </div>
+
+  <!-- Footer (same as index.html) -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>FoodOrder</h2>
+        <p>Delicious food delivered to your doorstep. Order from the best restaurants in town and enjoy quick delivery right to your home or office.</p>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>123 Food Street, City, State 12345</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+1 234 567 890</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <span>info@foodorder.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <div class="links-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html"><span class="link-icon">🏠</span> Home</a></li>
+            <li><a href="menu.html"><span class="link-icon">📋</span> Menu</a></li>
+            <li><a href="offers.html"><span class="link-icon">🎁</span> Offers</a></li>
+            <li><a href="about.html"><span class="link-icon">👥</span> About Us</a></li>
+            <li><a href="contact.html"><span class="link-icon">📞</span> Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="links-column">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#burgers"><span class="link-icon">🍔</span> Burgers</a></li>
+            <li><a href="#pizza"><span class="link-icon">🍕</span> Pizza</a></li>
+            <li><a href="#asian"><span class="link-icon">🍜</span> Asian Food</a></li>
+            <li><a href="#desserts"><span class="link-icon">🍦</span> Desserts</a></li>
+            <li><a href="#beverages"><span class="link-icon">☕</span> Beverages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2023 FoodOrder. All rights reserved. | Designed with ❤️ for food lovers</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
